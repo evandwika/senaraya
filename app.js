@@ -55,7 +55,10 @@ let CART=store.get('sn_cart',[]).filter(i=>PM[i.id]),WISH=store.get('sn_wish',[]
 const nm=x=>x.b+' '+x.n,sub=()=>CART.reduce((s,i)=>s+PM[i.id].p*1000*i.q,0);
 let curP=null,pushed=false,pdQty=1,curPh=[],gi=0;const T0=document.title,PL=Object.values(PM);
 const P={cart:$('#cartp'),wish:$('#wishp'),co:$('#co'),pd:$('#pd'),lg:$('#lg')};
-function show(k){if(k!=='pd'&&curP){pdReset();if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.hash)}for(const [n,e] of Object.entries(P)){const on=n===k;e.classList.toggle('on',on);e.setAttribute('aria-hidden',String(!on))}$('#scrim').classList.toggle('on',!!k);document.body.classList.toggle('lock',!!k);if(k){const f=P[k].querySelector('[data-focus]');f&&f.focus()}}
+function show(k){if(k!=='pd'&&curP){pdReset();if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.hash)}for(const [n,e] of Object.entries(P)){const on=n===k;e.classList.toggle('on',on);e.setAttribute('aria-hidden',String(!on))}$('#scrim').classList.toggle('on',!!k);$('#scrim').classList.toggle('clear',k==='lg');document.body.classList.toggle('lock',!!k&&k!=='lg');const ba=$('#bacc');if(ba&&AUTH)ba.setAttribute('aria-expanded',String(k==='lg'));if(k==='lg')placeMenu();if(k){const f=P[k].querySelector(k==='lg'?'#lgout':'[data-focus]');f&&f.focus({preventScroll:true})}}
+/* menu akun: menempel tepat di bawah ikon orang */
+function placeMenu(){const a=$('#bacc'),m=P.lg;if(!a||!m)return;const r=a.getBoundingClientRect();m.style.top=r.bottom+8+'px';m.style.right=Math.max(10,document.documentElement.clientWidth-r.right)+'px'}
+addEventListener('resize',()=>{if(P.lg&&P.lg.classList.contains('on'))placeMenu()});
 let tmr;function toast(msg,label,fn){const t=$('#toast');t.textContent=msg+' ';if(label){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{fn();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),3400)}
 const empty=(a,b)=>`<div class="empty"><b>${a}</b><p>${b}</p><a class="btn" href="koleksi.html">Lihat koleksi</a></div>`;
 function drawCart(){const n=CART.reduce((s,i)=>s+i.q,0),c=$('#ccount');c.textContent=n;c.hidden=!n;
@@ -82,19 +85,19 @@ function coStep(n,o){stepper(n);const b=$('#cobody');b.scrollTop=0;
  if(n===1){b.innerHTML=`<form id="f1"><div class="cogrid"><div class="fields"><h2>Data pengiriman</h2><div class="g2"><label>Nama lengkap<input name="n" required autocomplete="off" value="${val('n')}"></label><label>Nomor HP<input name="w" type="tel" required inputmode="tel" autocomplete="off" value="${val('w')}"></label></div><label>Email<input name="e" type="email" required autocomplete="off" value="${val('e')}"></label><label>Alamat lengkap<textarea name="a" rows="2" required autocomplete="off">${val('a')}</textarea></label><label>Kota dan kode pos<input name="k" required autocomplete="off" value="${val('k')}"></label><fieldset><legend>Pengiriman</legend><div class="opts">${SHOP.ship.map(s=>`<label class="opt"><input type="radio" name="ship" value="${s.id}"${s.id===D1.ship?' checked':''}><span>${s.n}<small>${s.d} · ${s.fee?rp(s.fee):'Gratis'}</small></span></label>`).join('')}</div></fieldset><button class="btn" type="submit">Lanjut ke pembayaran</button></div><aside class="sum" id="sumw">${sumHTML(1)}</aside></div></form>`;
   const f=$('#f1');f.onchange=e=>{if(e.target.name==='ship'){D1.ship=e.target.value;$('#sumw').innerHTML=sumHTML(1)}};
   f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);['n','w','e','a','k'].forEach(k=>D1[k]=d.get(k).trim());D1.ship=d.get('ship');coStep(2)};$('#f1 input').focus()}
- if(n===2){const amb=D1.ship==='amb';b.innerHTML=`<form id="f2"><div class="cogrid"><div class="fields"><h2>Pembayaran</h2><div class="opts one"><label class="opt"><input type="radio" name="pay" value="transfer"${D1.pay==='transfer'?' checked':''}><span>Transfer bank<small>${SHOP.bank.map(x=>x.n).join(' atau ')}. Rekening tampil setelah pesanan dibuat.</small></span></label><label class="opt"><input type="radio" name="pay" value="cod"${D1.pay==='cod'?' checked':''}><span>${amb?'Bayar di toko':'Bayar di tempat (COD)'}<small>${amb?'Bayar saat mengambil gitar':'Bayar tunai saat gitar tiba. Tersedia untuk kota tertentu.'}</small></span></label></div><label>Catatan untuk toko (opsional)<input name="cat" value="${val('cat')}" placeholder="Contoh: tolong ganti senar baru"></label><p class="err" id="err" role="alert" hidden></p><div class="acts"><button class="btn ghost" type="button" id="back">Kembali</button><button class="btn" type="submit" id="mk">Buat pesanan</button></div></div><aside class="sum" id="sumw">${sumHTML(2)}</aside></div></form>`;
+ if(n===2){const amb=D1.ship==='amb';b.innerHTML=`<form id="f2"><div class="cogrid"><div class="fields"><h2>Pembayaran</h2><div class="opts one"><label class="opt"><input type="radio" name="pay" value="transfer"${D1.pay==='transfer'?' checked':''}><span>Transfer bank<small>${SHOP.bank.map(x=>x.n).join(' atau ')}. Rekening tampil setelah pesanan dibuat.</small></span></label><label class="opt"><input type="radio" name="pay" value="cod"${D1.pay==='cod'?' checked':''}><span>${amb?'Bayar di toko':'Bayar di tempat (COD)'}<small>${amb?'Bayar saat mengambil gitar':'Bayar tunai saat gitar tiba. Khusus area Malang.'}</small></span></label></div><label>Catatan untuk toko (opsional)<input name="cat" value="${val('cat')}" placeholder="Contoh: tolong ganti senar baru"></label><p class="err" id="err" role="alert" hidden></p><div class="acts"><button class="btn ghost" type="button" id="back">Kembali</button><button class="btn" type="submit" id="mk">Buat pesanan</button></div></div><aside class="sum" id="sumw">${sumHTML(2)}</aside></div></form>`;
   const f=$('#f2');f.onchange=e=>{if(e.target.name==='pay'){D1.pay=e.target.value;$('#sumw').innerHTML=sumHTML(2)}};$('#back').onclick=()=>{D1.cat=f.elements.cat.value;coStep(1)};
   f.onsubmit=async e=>{e.preventDefault();if(!AUTH)return goLogin(true);D1.cat=f.elements.cat.value.trim();const s=SH(D1.ship),tr=D1.pay==='transfer',d=new Date(),p=x=>String(x).padStart(2,'0');
-   const o={id:'SN'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),t:Date.now(),items:CART.map(i=>({n:nm(PM[i.id]),q:i.q,p:PM[i.id].p*1000})),sub:sub(),ship:s,code:tr?code:0,total:total(2),pay:D1.pay,c:Object.assign({},D1),demo:!SHOP.endpoint};
+   const o={akun:AUTH.email,id:'SN'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),t:Date.now(),items:CART.map(i=>({id:i.id,n:nm(PM[i.id]),q:i.q,p:PM[i.id].p*1000})),sub:sub(),ship:s,code:tr?code:0,total:total(2),pay:D1.pay,c:Object.assign({},D1),demo:!SHOP.endpoint};
    const mk=$('#mk'),er=$('#err');mk.disabled=true;mk.textContent='Memproses...';er.hidden=true;
    try{await send('Pesanan baru '+o.id,{event:'order',order_id:o.id,akun:AUTH.email,nama:o.c.n,email:o.c.e,telepon:o.c.w,alamat:o.c.a+', '+o.c.k,pengiriman:s.n+' ('+rp(s.fee)+')',pembayaran:tr?'Transfer bank':'COD',total:rp(o.total),pesanan:o.items.map((i,k)=>(k+1)+'. '+i.n+' x'+i.q+' = '+rp(i.p*i.q)).join('\n'),catatan:o.c.cat||'-'});
-    store.set('sn_orders',[o,...store.get('sn_orders',[])].slice(0,20));CART=[];saveC();coStep(3,o)}
+    {let n=0;store.set('sn_orders',[o,...store.get('sn_orders',[])].filter(x=>owner(x)!==owner(o)||++n<=20))}CART=[];saveC();drawHistory();coStep(3,o)}
    catch(x){er.textContent='Pesanan belum terkirim. Periksa koneksi internet Anda lalu coba lagi.';er.hidden=false;mk.disabled=false;mk.textContent='Buat pesanan'}}}
  if(n===3){const tr=o.pay==='transfer',amb=o.ship.id==='amb';
   b.innerHTML=`<div class="done"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h2>Pesanan berhasil dibuat</h2><p class="lead">Nomor pesanan <b>${o.id}</b> <button type="button" class="lnk" data-copy="${o.id}">Salin</button></p>
   <div class="box">${tr?`<p class="mini">Transfer tepat sesuai nominal berikut dalam 24 jam</p><p class="big">${rp(o.total)} <button type="button" class="lnk" data-copy="${o.total}">Salin</button></p><p class="mini">Sudah termasuk kode unik ${rp(o.code)} agar pembayaran Anda mudah kami kenali.</p>${SHOP.bank.map(x=>`<div class="sl"><span><b>${x.n} ${x.no}</b><br><small>a.n. ${x.an}</small></span><button type="button" class="lnk" data-copy="${x.no}">Salin</button></div>`).join('')}`:`<p class="mini">Siapkan pembayaran</p><p class="big">${rp(o.total)}</p><p class="mini">${amb?'Bayar saat Anda mengambil gitar di toko.':'Bayar tunai saat gitar tiba. Kami akan menghubungi Anda untuk memastikan alamat.'}</p>`}</div>
   <div class="rcp"><p class="rch">Struk pemesanan</p><div class="rcbox" id="rcbox"><p class="mini">Menyiapkan struk...</p></div><div class="rcact" id="rcact" hidden><button class="btn" type="button" id="rcpdf">Unduh PDF</button><button class="btn ghost" type="button" id="rcv">Lihat struk</button></div></div>
-  <button class="btn ghost" type="button" data-close>Tutup</button>
+  <div class="rcact"><a class="btn ghost" href="riwayat.html">Lihat riwayat</a><button class="btn ghost" type="button" data-close>Tutup</button></div>
   <p class="mini">Konfirmasi pesanan dikirim ke ${esc(o.c.e)}.</p></div>`;
   showReceipt(o)}}
 /* ---------- Akun: daftar dan masuk (disimpan di browser ini) ---------- */
@@ -109,11 +112,11 @@ async function login(e,pw){e=e.trim().toLowerCase();const u=store.get('sn_users'
 function avatar(u,s){return `<span class="av ini" style="width:${s}px;height:${s}px">${esc(u.name.charAt(0).toUpperCase())}</span>`}
 function drawAuth(){const b=$('#bacc'),m=$('#lgbody');
  if(b){b.innerHTML=AUTH?avatar(AUTH,30):ACC_ICON;b.setAttribute('aria-label',AUTH?'Akun: '+AUTH.name:'Masuk atau daftar')}
- if(m)m.innerHTML=AUTH?`<div class="lgu">${avatar(AUTH,64)}<b>${esc(AUTH.name)}</b><small>${esc(AUTH.email)}</small></div><p class="mini">Pesanan Anda akan dikaitkan dengan akun ini.</p><button type="button" class="btn ghost" id="lgout">Keluar</button>`:''}
+ if(m)m.innerHTML=AUTH?`<div class="lgu"><b>${esc(AUTH.name)}</b><small>${esc(AUTH.email)}</small></div><a class="lgbtn" href="riwayat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg>Riwayat pemesanan</a><button type="button" class="lgbtn" id="lgout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Keluar</button>`:''}
 function goLogin(co){try{sessionStorage.setItem('sn_next',JSON.stringify({u:location.pathname.split('/').pop()||'index.html',co:!!co}))}catch(x){}location.href='masuk.html'}
 function afterAuth(){let n=null;try{n=JSON.parse(sessionStorage.getItem('sn_next'));sessionStorage.removeItem('sn_next')}catch(x){}location.href=(n&&n.u&&n.u!=='masuk.html'?n.u:'index.html')+(n&&n.co?'#checkout':'')}
-function logout(){AUTH=null;store.set('sn_user',null);drawAuth();show('');toast('Anda sudah keluar.');if($('#acard'))drawAcard()}
-function drawAcard(){const c=$('#acard');if(!c)return;if(AUTH){setHead('akun');c.innerHTML=`<div class="lgu">${avatar(AUTH,64)}<b>${esc(AUTH.name)}</b><small>${esc(AUTH.email)}</small></div><p class="mini" style="text-align:center">Anda sudah masuk.</p><div class="acts" style="justify-content:center"><a class="btn" href="koleksi.html">Lihat koleksi</a><button type="button" class="btn ghost" id="lgout">Keluar</button></div>`;return}
+function logout(){AUTH=null;store.set('sn_user',null);drawAuth();show('');toast('Anda sudah keluar.');drawHistory();if($('#acard'))drawAcard()}
+function drawAcard(){const c=$('#acard');if(!c)return;if(AUTH){setHead('akun');c.innerHTML=`<div class="lgu">${avatar(AUTH,64)}<b>${esc(AUTH.name)}</b><small>${esc(AUTH.email)}</small></div><p class="mini" style="text-align:center">Anda sudah masuk.</p><div class="acts" style="justify-content:center"><a class="btn" href="riwayat.html">Riwayat pemesanan</a><a class="btn ghost" href="koleksi.html">Lihat koleksi</a><button type="button" class="btn ghost" id="lgout">Keluar</button></div>`;return}
  setHead('masuk');c.innerHTML=ACARD0;wireAuthForms()}
 document.addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;const i=b.parentNode.querySelector('input'),s=i.type==='password';i.type=s?'text':'password';b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',s?'Sembunyikan kata sandi':'Tampilkan kata sandi');b.classList.toggle('on',s)});
 const ACARD0=$('#acard')?$('#acard').innerHTML:'';
@@ -206,7 +209,7 @@ function renderPD(x){const dt=(SHOP.detail&&SHOP.detail[x.id])||{},g=x.t!=='x',d
  <div class="pdbuy"><div class="q lg"><button type="button" data-pq="-1" aria-label="Kurangi jumlah">−</button><b id="pdq">1</b><button type="button" data-pq="1" aria-label="Tambah jumlah">+</button></div><button type="button" class="btn" id="pdadd">Tambah ke keranjang</button></div>
  <dl class="specs">${specs.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
  <details><summary>Pengiriman</summary><dl class="specs sm">${SHOP.ship.map(s=>`<div><dt>${esc(s.n)}</dt><dd>${s.fee?rp(s.fee):'Gratis'} · ${esc(s.d)}</dd></div>`).join('')}</dl></details>
- <details><summary>Pembayaran dan garansi</summary><p class="mini" style="font-size:15px;margin:10px 0 0">Transfer ${SHOP.bank.map(b=>b.n).join(' atau ')} atau COD untuk kota tertentu. Klaim kerusakan maksimal 2 hari setelah barang tiba, sertakan video unboxing.</p></details></div></div>
+ <details><summary>Pembayaran dan garansi</summary><p class="mini" style="font-size:15px;margin:10px 0 0">Transfer ${SHOP.bank.map(b=>b.n).join(' atau ')} atau COD. Pengiriman khusus untuk area Malang. Klaim kerusakan maksimal 2 hari setelah barang tiba, sertakan video unboxing.</p></details></div></div>
  ${rel.length?`<div class="rel"><h3>Produk terkait</h3><div class="relg">${rel.map(y=>`<button type="button" class="rc" data-open="${y.id}">${thImg(y).replace(/^<div/,"<span").replace(/<\/div>$/,"</span>")}<span><b>${esc(nm(y))}</b><small>${fmt(y.p)}</small></span></button>`).join('')}</div></div>`:''}`;
  let s=$('#pdld');if(!s){s=document.createElement('script');s.id='pdld';s.type='application/ld+json';document.head.appendChild(s)}
  s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:nm(x),brand:{"@type":"Brand",name:x.b},category:x.c,description:d,sku:x.id,...(curPh.length?{image:curPh.map(p=>new URL(p[0],location.href).href)}:{}),offers:{"@type":"Offer",price:x.p*1000,priceCurrency:"IDR",availability:"https://schema.org/InStock",itemCondition:"https://schema.org/NewCondition"}});
@@ -253,7 +256,7 @@ async function mkReceipt(o){
   let y=TH+150+3+52;
   /* judul dan status */
   T('Pesanan diterima',W/2,y,'600 30px '+F1,INK,'center');y+=30;
-  const st=tr?['MENUNGGU PEMBAYARAN','#f1e2bd','#7a5a14',BRASS]:[amb?'BAYAR DI TOKO':'BAYAR DI TEMPAT (COD)','#efdedb',WINE,WINE];
+  const st=tr?['PEMBAYARAN LUNAS','#dcefd9','#1e6b34','#3f8f55']:[amb?'BAYAR DI TOKO':'BAYAR DI TEMPAT (COD)','#efdedb',WINE,WINE];
   g.font='600 12.5px '+F2;ls('2px');const pw=g.measureText(st[0]).width+40;ls('0px');
   rr(W/2-pw/2,y,pw,32,16);g.fillStyle=st[1];g.fill();g.strokeStyle=st[3];g.lineWidth=1;g.stroke();
   T(st[0],W/2,y+21,'600 12.5px '+F2,st[2],'center','2px');y+=32+34;
@@ -288,7 +291,7 @@ async function mkReceipt(o){
   T('TOTAL '+(tr?'TRANSFER':'BAYAR'),P+24,y+44,'600 12.5px '+F2,BRASS2,'left','2.4px');T(rp(o.total),W-P-24,y+50,'700 36px '+F1,'#fbf7ef','right');y+=78+36;
   /* pembayaran */
   lab('Informasi pembayaran',P,y);y+=14;
-  if(tr){const t=wrap('Transfer tepat sesuai nominal dalam 24 jam. Total sudah termasuk kode unik '+rp(o.code)+' agar pembayaran Anda mudah kami kenali.',cw,'400 14.5px '+F2);t.forEach(s=>{y+=21;T(s,P,y,'400 14.5px '+F2,MUTE)});y+=16;
+  if(tr){const t=wrap('Pembayaran lunas melalui transfer bank. Total sudah termasuk kode unik '+rp(o.code)+'.',cw,'400 14.5px '+F2);t.forEach(s=>{y+=21;T(s,P,y,'400 14.5px '+F2,MUTE)});y+=16;
    SHOP.bank.forEach(b=>{rr(P,y,cw,62,12);g.fillStyle='#fff';g.globalAlpha=.55;g.fill();g.globalAlpha=1;g.strokeStyle=LINE;g.lineWidth=1;g.stroke();
     T(b.n,P+22,y+27,'600 16px '+F2,INK);T('a.n. '+b.an,P+22,y+48,'400 13.5px '+F2,MUTE);T(b.no,W-P-22,y+39,'600 22px '+F1,WINE,'right','1px');y+=62+10})}
   else{const t=wrap(amb?'Pembayaran dilakukan saat Anda mengambil gitar di toko. Kami akan menghubungi Anda saat pesanan siap diambil.':'Pembayaran tunai dilakukan saat gitar tiba. Kami akan menghubungi Anda untuk memastikan alamat pengiriman.',cw,'400 14.5px '+F2);t.forEach(s=>{y+=21;T(s,P,y,'400 14.5px '+F2,MUTE)});y+=10}
@@ -305,7 +308,7 @@ async function mkReceipt(o){
   T(SHOP.address,W/2,y,'500 13.5px '+F2,INK,'center');y+=21;
   T(SHOP.phone+'  ·  '+SHOP.email,W/2,y,'500 13.5px '+F2,INK,'center');y+=21;
   T(SHOP.hours,W/2,y,'400 13px '+F2,MUTE,'center');y+=34;
-  wrap('Struk ini dibuat otomatis dan berlaku sebagai bukti pemesanan. Pesanan diproses setelah '+(tr?'pembayaran Anda kami konfirmasi.':'dikonfirmasi oleh toko.'),cw-60,'400 11.5px '+F2).forEach(s=>{T(s,W/2,y,'400 11.5px '+F2,'#8b7b68','center');y+=17});
+  wrap('Struk ini dibuat otomatis dan berlaku sebagai bukti pemesanan.'+(tr?'':' Pesanan diproses setelah dikonfirmasi oleh toko.'),cw-60,'400 11.5px '+F2).forEach(s=>{T(s,W/2,y,'400 11.5px '+F2,'#8b7b68','center');y+=17});
   y+=TH+26;g.restore();return y};
  const sc=document.createElement('canvas');sc.width=W;sc.height=4000;const H=Math.ceil(paint(sc.getContext('2d'),4000));
  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);paint(g,H);return c}
@@ -335,3 +338,22 @@ async function showReceipt(o){
   if(!$('#rcbox'))return;box.innerHTML='';const im=new Image();im.alt='Struk pesanan '+o.id;im.src=src;im.title='Klik untuk memperbesar';im.onclick=()=>zoomImg(src,im.alt);box.appendChild(im);act.hidden=false;
   $('#rcv').onclick=()=>zoomImg(src,im.alt);$('#rcpdf').onclick=()=>dl(pdf,'Struk-'+o.id+'.pdf')}
  catch(x){box.innerHTML='<p class="mini warn">Struk belum bisa ditampilkan di perangkat ini.</p>'}}
+
+/* ===== Riwayat pemesanan ===== */
+/* pemilik pesanan: akun pembuatnya (pesanan lama tanpa akun dicocokkan lewat email pemesan) */
+const owner=o=>String(o.akun||(o.c&&o.c.e)||'').toLowerCase();
+const myOrders=()=>AUTH?store.get('sn_orders',[]).filter(o=>owner(o)===AUTH.email):[];
+function drawHistory(){const box=$('#hist');if(!box)return;
+ const msg=(t,d,btn)=>`<div class="hempty"><b>${t}</b><p>${d}</p>${btn}</div>`;
+ if(!AUTH){box.innerHTML=msg('Masuk dulu, ya','Masuk ke akun Anda untuk melihat riwayat pemesanan.','<button type="button" class="btn" id="hlogin">Masuk atau daftar</button>');$('#hlogin').onclick=()=>goLogin(false);return}
+ const L=myOrders();
+ if(!L.length){box.innerHTML=msg('Belum ada pesanan','Pesanan yang Anda buat akan tampil di halaman ini.','<a class="btn" href="koleksi.html">Lihat koleksi</a>');return}
+ box.innerHTML=`<p class="hcount">${L.length} pesanan</p>`+L.map(o=>{const d=new Date(o.t),tr=o.pay==='transfer',amb=o.ship.id==='amb';
+  return `<article class="ord"><div class="ord-h"><div><b>${esc(o.id)}</b><small>${d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}, ${d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small></div><span class="st ${tr?'ok':'cod'}">${tr?'Pembayaran lunas':amb?'Bayar di toko':'Bayar di tempat (COD)'}</span></div>
+  <ul class="ord-i">${o.items.map(i=>{const x=PM[i.id]||PL.find(p=>nm(p)===i.n);return `<li>${x?thImg(x):'<div class="th"></div>'}<div><strong>${x?`<a class="open" href="koleksi.html?produk=${x.id}" data-id="${x.id}">${esc(i.n)}</a>`:esc(i.n)}</strong><small>${i.q} × ${rp(i.p)}</small></div><b>${rp(i.p*i.q)}</b></li>`}).join('')}</ul>
+  <dl class="ord-d"><div><dt>Pengiriman</dt><dd>${esc(o.ship.n)} · ${o.ship.fee?rp(o.ship.fee):'Gratis'}</dd></div><div><dt>${amb?'Pemesan':'Alamat'}</dt><dd>${esc(amb?o.c.n:o.c.n+', '+o.c.a+', '+o.c.k)}</dd></div></dl>
+  <div class="ord-f"><div class="ord-t"><small>Total</small><b>${rp(o.total)}</b></div><div class="ord-a"><button type="button" class="btn ghost" data-rc="view" data-o="${esc(o.id)}">Lihat struk</button><button type="button" class="btn" data-rc="pdf" data-o="${esc(o.id)}">Unduh PDF</button></div></div></article>`}).join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rc]');if(!b)return;const o=myOrders().find(x=>x.id===b.dataset.o);if(!o)return;b.disabled=true;
+ try{const c=await mkReceipt(o);if(b.dataset.rc==='pdf')dl(mkPDF(c),'Struk-'+o.id+'.pdf');else zoomImg(c.toDataURL('image/png'),'Struk pesanan '+o.id)}
+ catch(x){toast('Struk belum bisa dibuat di perangkat ini.')}b.disabled=false});
+drawHistory();

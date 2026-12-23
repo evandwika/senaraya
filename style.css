@@ -240,13 +240,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--wine);border-col
 .fpay{display:flex;gap:10px 8px;align-items:center;flex-wrap:wrap;padding:24px 0;border-top:1px solid var(--dline);color:var(--dmute);font-size:14px}
 .fpay i{font-style:normal;border:1px solid var(--dline);border-radius:8px;padding:3px 12px;color:var(--dink);background:var(--dark2)}
 .fpay span+span{margin-left:18px}
-.wm{font:700 clamp(64px,17vw,230px)/.85 var(--f1);letter-spacing:.08em;text-align:center;-webkit-text-stroke:1px rgba(226,200,138,.28);user-select:none;overflow:hidden;white-space:nowrap;
- background:linear-gradient(100deg,rgba(226,200,138,.08) 0%,rgba(226,200,138,.08) 38%,rgba(250,235,195,.9) 50%,rgba(226,200,138,.08) 62%,rgba(226,200,138,.08) 100%);
- background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
- animation:wmshine 6s linear infinite}
-@media(prefers-reduced-motion:reduce){.wm{animation:none}}
-@keyframes wmshine{0%{background-position:160% 0}100%{background-position:-160% 0}}
-@keyframes wmrise{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:translateY(0)}}
 .fbot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0 30px;border-top:1px solid var(--dline);color:var(--dmute);font-size:14px}
 .fbot a:hover{color:var(--brass2)}
 /* reveal */
@@ -572,3 +565,241 @@ nav.main a{padding:8px 18px;font-size:15px}
 .lbx.on .lbx-s img{transform:none}
 .lbx-x{position:fixed;top:14px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(23,16,11,.75);color:#f3ead9;font-size:16px;display:grid;place-items:center}
 .lbx-x:hover{background:#f3ead9;color:#17100b}
+
+
+/* ===== responsif: kerapian HP, tablet, dan desktop ===== */
+.cta .acts .btn{min-width:240px}
+
+/* tablet */
+@media(min-width:701px) and (max-width:1000px){
+ .fgrid{grid-template-columns:1fr 1fr}
+ .fgrid>div:first-child{grid-column:1/-1;text-align:center}
+ .fgrid>div:first-child p{max-width:52ch;margin:0 auto}
+ .grid.pick .card{flex-basis:calc((100% - 2*24px)/3)}
+}
+@media(max-width:1000px){
+ .head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+ .head h2,.head p{margin-left:auto;margin-right:auto}
+ .gl,.faq>div:first-child{text-align:center}
+ .gl p{margin-left:auto;margin-right:auto}
+ .tips>div{text-align:center}
+}
+
+/* HP: judul, teks, dan tombol rata tengah */
+@media(max-width:700px){
+ /* header: menu rapi sama lebar */
+ header .wrap{row-gap:6px}
+ nav.main{gap:4px;padding:4px;margin-bottom:10px;border-radius:999px;background:rgba(31,22,16,.06)}
+ nav.main a{flex:1;text-align:center}
+
+ /* hero */
+ .hc{max-width:none;text-align:center;padding:48px 0 44px}
+ .hero h1{font-size:clamp(34px,10.4vw,54px)}
+ .hero .lead{margin:18px auto 26px;max-width:42ch}
+ .hcta{justify-content:center}
+ .htrust{justify-content:center;margin-top:28px}
+
+ .sec{padding:60px 0}
+ .head{margin-bottom:28px}
+ .head h2{max-width:18ch}
+
+ /* panduan: nomor di atas, isi di tengah */
+ .glist{display:grid;gap:14px}
+ .glist li{margin:0;padding:24px 20px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:20px}
+ .glist li:last-child{border:1px solid var(--line);padding:24px 20px}
+ .glist li::before{position:static;display:block;font-size:38px;margin-bottom:10px}
+ .glist h3{font-size:24px}
+ .links{justify-content:center}
+
+ /* tanya jawab */
+ summary{align-items:center;font-size:19px;line-height:1.35;gap:14px}
+ summary::after{flex:none}
+
+ /* ajakan */
+ .cta{padding:72px 0}
+
+ /* footer */
+ .fgrid{grid-template-columns:1fr;gap:34px;padding:56px 0 32px;text-align:center}
+ .fgrid p{max-width:40ch;margin-left:auto;margin-right:auto}
+ .ft nav{grid-template-columns:repeat(3,auto);justify-content:center;gap:4px 28px}
+ .ft nav .fh{grid-column:1/-1;margin-bottom:8px}
+ .ft address{justify-items:center;gap:6px}
+ .ft address a,.ft nav a{padding:4px 0;overflow-wrap:anywhere}
+ .fbot{flex-direction:column;align-items:center;text-align:center}
+
+ /* halaman koleksi */
+ .shophead,.chead{padding:48px 0 40px}
+ .shophead p,.chead p{font-size:16px}
+ .shopsec{padding-top:32px}
+ .rbar{flex-direction:column;align-items:stretch;gap:12px;text-align:center}
+ .rbar label{justify-content:center}
+ .rbar select{flex:1;max-width:240px}
+
+ /* kontak */
+ .kc{align-items:center;text-align:center}
+ .kc i{margin-bottom:8px}
+ .kgo{padding-top:12px}
+
+ /* masuk / daftar */
+ .auth-l{justify-content:center;text-align:center}
+ .auth-l #adesc{margin:0 auto}
+
+ /* popup dan checkout */
+ .fields h2{font-size:30px;text-align:center}
+ .done h2{font-size:34px}
+ .big{font-size:clamp(28px,9vw,40px);text-align:center}
+ .box>.mini{text-align:center}
+ .pdi{text-align:center}
+ .crumb{padding-right:0}
+ .pdbuy,.pdact{justify-content:center}
+ .pdbuy .btn{flex-basis:100%}
+ .specs{text-align:left}
+ #pd details{text-align:left}
+ .rel h3{text-align:center;font-size:26px}
+ .pdv.foto .pdb{justify-content:center}
+ /* notifikasi selebar layar, teks tidak terpotong-potong */
+ .toast{left:12px;right:12px;max-width:none;width:auto;justify-content:space-between;transform:translateY(30px);padding:10px 10px 10px 18px;font-size:14px;line-height:1.4}
+ .toast.on{transform:none}
+}
+
+/* HP kecil: kartu produk, kategori, dan anggaran */
+@media(max-width:560px){
+ /* kategori: 2 kolom, gambar di atas, teks di tengah */
+ .cats{grid-template-columns:1fr 1fr;gap:12px}
+ .cat{flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0;padding:16px 10px 18px;text-align:center;border-radius:18px}
+ .cat .art{position:static;order:-1;width:100%;height:112px}
+ .cat .art svg{height:108px;transform:rotate(16deg)}
+ .cat .art svg.acc{height:78px}
+ .cat .tx{max-width:100%;flex:1;justify-content:flex-start;align-items:center}
+ .cat h3{font-size:21px;min-height:2.16em;display:grid;place-items:center}
+ .cat p{font-size:12.5px;line-height:1.45}
+ .cat .go{margin-top:auto;padding-top:10px;font-size:14px}
+
+ .bud{text-align:center;align-items:center;padding:24px 20px}
+ .bud h3{font-size:26px}
+ .bud .go{align-self:stretch;justify-content:center}
+
+ /* kartu produk rata tengah, harga dan tombol sejajar */
+ .grid .info,.grid.pick .info{text-align:center;align-items:center;padding:12px 10px 14px}
+ .info h3{font-size:18px;margin:0 0 6px;overflow-wrap:break-word}
+ .brand{font-size:11px;line-height:1.5}
+ .k{font-size:12px}
+ .grid .info .row,.grid.pick .info .row{align-self:stretch;align-items:center;gap:10px;padding-top:8px}
+ .grid .add,.grid.pick .add{width:100%;min-height:40px;padding:9px 8px}
+ .price{font-size:16px}
+ .fav{top:8px;right:8px;width:38px;height:38px}
+}
+
+/* layar sangat sempit */
+@media(max-width:380px){
+ .wrap{padding:0 14px}
+ header .wrap{gap:6px}
+ .logo{font-size:21px;letter-spacing:.1em}
+ .ib{width:40px;height:40px}
+ .hcta .btn{flex-basis:100%}
+ .info h3{font-size:16px}
+ .price{font-size:14px}
+ .ft nav{gap:4px 18px}
+}
+
+/* tombol ajakan tidak memanjang di layar lebar; footer tablet rata tengah */
+@media(min-width:561px){.cta .acts .btn,.cta .acts .btn:last-child{flex:0 0 auto}}
+@media(min-width:701px) and (max-width:1000px){
+ .ft nav,.ft address{text-align:center;justify-items:center}
+}
+
+/* menu akun kecil di bawah ikon orang */
+.scrim.clear.on{background:transparent}
+#lg.modal{left:auto;top:80px;right:16px;width:230px;max-width:calc(100% - 20px);border-radius:16px;box-shadow:0 18px 40px -14px rgba(23,16,11,.35);transform:translateY(-6px);transform-origin:top right}
+#lg.modal.on{transform:none}
+#lg .pdx{display:none}
+#lg .mb{padding:8px;gap:6px;align-items:stretch;text-align:left}
+#lg .lgu{align-items:flex-start;gap:0;padding:6px 10px 10px;border-bottom:1px solid var(--line);line-height:1.45}
+#lg .lgu b,#lg .lgu small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lg .lgu small{font-size:12.5px}
+.lgbtn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:10px;padding:10px;color:var(--wine);font-weight:600;font-size:15px;text-align:left}
+.lgbtn:hover{background:var(--sand)}
+.lgbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* notifikasi tanpa tombol (misalnya setelah keluar) cukup selebar teksnya */
+@media(max-width:700px){
+ .toast:not(:has(button)){left:50%;right:auto;width:max-content;max-width:calc(100% - 24px);transform:translate(-50%,30px)}
+ .toast.on:not(:has(button)){transform:translate(-50%,0)}
+}
+
+/* ===== struk: tombol di layar selesai ===== */
+.done .rcact .btn{min-width:130px}
+/* ===== riwayat pemesanan ===== */
+.hsec{padding:40px 0 90px}
+.hsec .wrap{max-width:860px;display:grid;gap:18px}
+.hcount{margin:0;color:var(--mute);font-weight:600}
+.ord{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(23,16,11,.4)}
+.ord-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 24px;background:var(--sand);border-bottom:1px solid var(--line)}
+.ord-h b{display:block;font:600 20px var(--f1)}
+.ord-h small,.ord-i small,.ord-t small{color:var(--mute);font-size:13px}
+.st{border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;border:1px solid}
+.st.ok{background:#dcefd9;color:#1e6b34;border-color:#3f8f55}
+.st.cod{background:#efdedb;color:var(--wine);border-color:var(--wine)}
+.ord-i{list-style:none;margin:0;padding:0 24px}
+.ord-i li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ord-i .th{height:64px}
+.ord-i strong{display:block;line-height:1.35}
+.ord-i a:hover{color:var(--wine);text-decoration:underline}
+.ord-i li>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ord-d{margin:0;padding:14px 24px;display:grid;gap:8px;font-size:14px}
+.ord-d div{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.ord-d dt{color:var(--mute)}.ord-d dd{margin:0;overflow-wrap:anywhere}
+.ord-f{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 24px;border-top:1px dashed var(--line)}
+.ord-t small{display:block}.ord-t b{font:600 26px var(--f1);color:var(--wine)}
+.ord-a{display:flex;gap:10px}.ord-a .btn{padding:11px 22px;font-size:14px}
+.hempty{text-align:center;padding:48px 20px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
+.hempty b{display:block;font:600 28px var(--f1)}.hempty p{color:var(--mute);margin:8px 0 22px}
+a.lgbtn{white-space:nowrap}
+@media(max-width:560px){
+ .hsec{padding:24px 0 64px}
+ .ord-h{flex-direction:column;text-align:center;padding:16px}
+ .ord-i{padding:0 14px}
+ .ord-i li{grid-template-columns:56px 1fr;gap:4px 12px}
+ .ord-i .th{height:56px;grid-row:span 2}
+ .ord-i li>b{grid-column:2}
+ .ord-d{padding:14px}
+ .ord-d div{grid-template-columns:1fr;gap:0;text-align:center}
+ .ord-f{flex-direction:column;text-align:center;padding:16px 14px}
+ .ord-a{align-self:stretch}.ord-a .btn{flex:1;padding:12px 8px}
+}
+@media(max-width:380px){nav.main a{padding:7px 4px;font-size:14px}}
+.chead p{margin-left:auto;margin-right:auto}
+@media(max-width:700px){
+ .ft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+ .ft nav .fh{flex-basis:100%}
+}
+@media(max-width:700px){nav.main a{min-width:0;padding:8px 4px}}
+
+/* judul bagian kategori di tengah */
+:is(#kategori,#anggaran) .head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+:is(#kategori,#anggaran) .head h2{max-width:none}
+:is(#kategori,#anggaran) .head h2,:is(#kategori,#anggaran) .head p{margin-left:auto;margin-right:auto}
+@media(max-width:700px){:is(#kategori,#anggaran) .head h2{max-width:18ch}}
+@media(min-width:701px){:is(#kategori,#anggaran) .head p{max-width:none}}
+
+/* ===== footer HP dan iPad ===== */
+@media(max-width:1100px){
+ .ft .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:52px 0 28px;text-align:center;align-items:start}
+ .ft .fgrid>div:first-child{grid-column:1/-1;text-align:center;padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid var(--dline)}
+ .ft .fgrid>div:first-child p{max-width:52ch;margin:0 auto}
+ .ft .fh{font-size:20px;margin:0 0 14px}
+ .ft nav{display:flex;flex-direction:column;align-items:center;gap:2px}
+ .ft nav .fh{flex-basis:auto}
+ .ft address{display:flex;flex-direction:column;align-items:center;gap:2px}
+ .ft nav a,.ft address a{display:block;padding:7px 0;line-height:1.5;overflow-wrap:anywhere}
+ .ft .fbot{flex-direction:column;align-items:center;gap:10px;text-align:center}
+}
+/* HP: satu kolom, menu jadi 2 x 2 */
+@media(max-width:600px){
+ .ft .fgrid{grid-template-columns:minmax(0,1fr);padding-top:44px}
+ .ft .fgrid>div:first-child{padding-bottom:24px;margin-bottom:24px}
+ .ft nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;margin:0 auto;padding-bottom:24px;border-bottom:1px solid var(--dline)}
+ .ft nav .fh{grid-column:1/-1;margin:0 0 4px}
+ .ft nav a{border:1px solid var(--dline);border-radius:12px;padding:10px 6px}
+ .ft nav+div{padding-top:24px}
+}
+@media(min-width:601px) and (max-width:1100px){.ft .fgrid>div:first-child p{max-width:62ch;text-wrap:balance}}

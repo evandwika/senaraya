@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<title>Riwayat Pemesanan | Senaraya</title>
+<meta name="description" content="Riwayat pesanan Anda di Senaraya.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17100b">
+
+<link rel="icon" href="data:,">
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="style.css" as="style"><link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<div class="prog" id="prog"></div>
+<header><div class="wrap">
+<a class="logo" href="index.html" aria-label="Senaraya, ke beranda">SENAR<b>AYA</b></a>
+<nav class="main" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="koleksi.html">Koleksi</a><a href="kontak.html">Kontak</a><a href="riwayat.html" aria-current="page">Riwayat</a></nav>
+<div class="tools-r">
+<button type="button" class="ib" id="bwish" aria-label="Buka favorit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8c0 6.100-8 11-8 11z"/></svg><span class="badge" id="wcount" hidden>0</span></button>
+<button type="button" class="ib" id="bcart" aria-label="Buka keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11L5.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="ccount" hidden>0</span></button>
+<a class="ib" id="bacc" href="masuk.html" aria-label="Masuk atau daftar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></a>
+</div></div></header>
+<main>
+<div class="chead dark"><div class="wrap"><h1>Riwayat Pemesanan</h1><p>Lihat kembali pesanan Anda dan unduh struknya kapan saja.</p></div></div>
+<section class="hsec"><div class="wrap" id="hist" aria-live="polite"><noscript><p>Aktifkan JavaScript untuk melihat riwayat pemesanan.</p></noscript></div></section>
+</main>
+<footer class="ft dark"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="index.html">SENAR<b>AYA</b></a><p>Toko gitar online untuk pemula sampai musisi panggung. Setiap gitar dicek dan disetel sebelum dikirim, khusus untuk area Malang.</p></div>
+<nav aria-label="Menu footer"><p class="fh">Informasi</p><a href="index.html">Beranda</a><a href="koleksi.html">Koleksi</a><a href="kontak.html">Kontak Kami</a><a href="riwayat.html">Riwayat Pesanan</a></nav>
+<div><p class="fh">Kontak Kami</p><address><a href="mailto:evandwika05@gmail.com">evandwika05@gmail.com</a><a href="https://wa.me/62881027576682" target="_blank" rel="noopener">+62 881027576682</a><a href="https://maps.google.com/?q=Jl.+Simpang+Gajayana+611i" target="_blank" rel="noopener">Jl. Simpang Gajayana 611i</a></address></div>
+</div>
+</div>
+
+<div class="wrap"><div class="fbot"><span>© 2026 Senaraya. Semua hak dilindungi.</span><a href="#top">Kembali ke atas</a></div></div>
+</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="cartp" aria-label="Keranjang" aria-hidden="true"><div class="ph"><p class="h2">Keranjang</p><button type="button" class="x" data-close data-focus aria-label="Tutup keranjang">✕</button></div><div class="pb" id="cbody"></div><div class="pf"><div class="tot"><span>Subtotal</span><b id="ctot">Rp 0</b></div><button type="button" class="btn" id="cgo">Checkout</button><p class="mini" style="text-align:center;margin:0">Ongkos kirim dihitung di langkah berikutnya.</p></div></aside>
+<aside class="panel" id="wishp" aria-label="Favorit" aria-hidden="true"><div class="ph"><p class="h2">Favorit</p><button type="button" class="x" data-close data-focus aria-label="Tutup favorit">✕</button></div><div class="pb" id="wbody"></div><div class="pf"><a class="btn ghost" href="koleksi.html">Cari produk lain</a></div></aside>
+<div class="modal" id="co" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true"><div class="mh"><ol class="steps" id="csteps"></ol><button type="button" class="x" data-close aria-label="Tutup checkout">✕</button></div><div class="mb" id="cobody"></div></div>
+<div class="modal" id="pd" role="dialog" aria-modal="true" aria-label="Detail produk" aria-hidden="true"><button type="button" class="x pdx" data-close data-focus aria-label="Tutup detail produk">✕</button><div class="mb" id="pdbody"></div></div>
+<div class="modal sm" id="lg" role="dialog" aria-modal="true" aria-label="Akun" aria-hidden="true"><button type="button" class="x pdx" data-close data-focus aria-label="Tutup">✕</button><div class="mb" id="lgbody"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
